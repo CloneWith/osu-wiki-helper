@@ -1,8 +1,14 @@
 node_modules/
 dist/
+
+# Extension output
 *.vsix
 .vscode-test/
+
 coverage/
 *.log
 .DS_Store
+
+# Other IDE configurations
 .workbuddy/
+.idea/
