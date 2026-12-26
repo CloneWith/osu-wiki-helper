@@ -2,3 +2,10 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
   keytar: false
+
+minimumReleaseAgeExclude:
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
+  - minimatch@11.0.27
+
+overrides:
+  'minimatch@<11.0.8': ^11.0.27

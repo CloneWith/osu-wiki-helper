@@ -662,16 +662,17 @@
     "package": "vsce package --no-dependencies"
   },
   "dependencies": {
-    "parse5": "^7.2.1",
+    "parse5": "^8.1.1",
     "request-light": "^0.8.0",
     "yaml": "^2.6.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/vscode": "^1.96.0",
-    "@vscode/vsce": "^3.2.1",
-    "esbuild": "^0.24.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
