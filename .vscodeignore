@@ -1,0 +1,16 @@
+.vscode/**
+.workbuddy/**
+src/**
+test/**
+scripts/**
+node_modules/**
+dist/**/*.map
+**/*.ts
+tsconfig.json
+esbuild.mjs
+vitest.config.*
+pnpm-lock.yaml
+pnpm-workspace.yaml
+PLAN.md
+.gitignore
+**/*.vsix
