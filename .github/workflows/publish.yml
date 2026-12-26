@@ -1,0 +1,26 @@
+name: Publish extension
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
+      - name: Run tests and l10n checks
+        run: pnpm test && pnpm typecheck && pnpm check:l10n
+      - name: Publish extension
+        run: pnpm exec vsce publish --oidc --no-dependencies
