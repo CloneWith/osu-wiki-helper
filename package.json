@@ -1,0 +1,677 @@
+{
+  "name": "osu-wiki-helper",
+  "displayName": "osu! wiki Helper",
+  "description": "osu! wiki status at a glance, just in VS Code.",
+  "version": "0.1.0",
+  "publisher": "CloneWith",
+  "license": "MIT",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "osu",
+    "osu-wiki",
+    "translation",
+    "wiki",
+    "git"
+  ],
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CloneWith/osu-wiki-helper"
+  },
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%capabilities.untrusted.description%"
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "%capabilities.virtual.description%"
+    }
+  },
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "osu-wiki-helper",
+          "title": "%container.title%",
+          "icon": "resources/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "osu-wiki-helper": [
+        {
+          "id": "osu-wiki-helper.status",
+          "name": "%view.status.name%",
+          "contextualTitle": "%container.title%",
+          "icon": "resources/status.svg"
+        },
+        {
+          "id": "osu-wiki-helper.batch",
+          "name": "%view.batch.name%",
+          "contextualTitle": "%container.title%",
+          "icon": "resources/batch.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "osu-wiki-helper.refresh",
+        "title": "%command.refresh.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "osu-wiki-helper.selectLocale",
+        "title": "%command.selectLocale.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "osu-wiki-helper.setSort",
+        "title": "%command.setSort.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(sort-precedence)"
+      },
+      {
+        "command": "osu-wiki-helper.dateFormat.relative.checked",
+        "title": "%command.dateFormat.relative.checked.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.dateFormat.relative",
+        "title": "%command.dateFormat.relative.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.dateFormat.absolute.checked",
+        "title": "%command.dateFormat.absolute.checked.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.dateFormat.absolute",
+        "title": "%command.dateFormat.absolute.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showDate.on",
+        "title": "%command.showDate.on.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showDate.off",
+        "title": "%command.showDate.off.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showWorkTime.on",
+        "title": "%command.showWorkTime.on.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showWorkTime.off",
+        "title": "%command.showWorkTime.off.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showWorkload.on",
+        "title": "%command.showWorkload.on.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.showWorkload.off",
+        "title": "%command.showWorkload.off.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.openDiff",
+        "title": "%command.openDiff.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "osu-wiki-helper.openSource",
+        "title": "%command.openSource.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(github)"
+      },
+      {
+        "command": "osu-wiki-helper.openWebPage",
+        "title": "%command.openWebPage.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(book)"
+      },
+      {
+        "command": "osu-wiki-helper.openInEditor",
+        "title": "%command.openInEditor.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.openOsuWikiDiffPage",
+        "title": "%command.openOsuWikiDiffPage.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.copyPath",
+        "title": "%command.copyPath.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.toggleSelect",
+        "title": "%command.toggleSelect.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(check)"
+      },
+      {
+        "command": "osu-wiki-helper.removeSelection",
+        "title": "%command.removeSelection.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(close)"
+      },
+      {
+        "command": "osu-wiki-helper.clearSelection",
+        "title": "%command.clearSelection.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "osu-wiki-helper.startBatch",
+        "title": "%command.startBatch.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "osu-wiki-helper.cancelBatch",
+        "title": "%command.cancelBatch.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "osu-wiki-helper.pushAndOpenPr",
+        "title": "%command.pushAndOpenPr.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "osu-wiki-helper.openBatchFile",
+        "title": "%command.openBatchFile.title%",
+        "category": "osu! wiki helper"
+      },
+      {
+        "command": "osu-wiki-helper.openSettings",
+        "title": "%command.openSettings.title%",
+        "category": "osu! wiki helper",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "osu-wiki-helper.openDiff",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.openSource",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.openInEditor",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.openOsuWikiDiffPage",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.toggleSelect",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.removeSelection",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.openBatchFile",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.relative.checked",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.relative",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.absolute.checked",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.absolute",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showDate.on",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showDate.off",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkTime.on",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkTime.off",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkload.on",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkload.off",
+          "when": "false"
+        },
+        {
+          "command": "osu-wiki-helper.openWebPage",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "osu-wiki-helper.selectLocale",
+          "when": "view == osu-wiki-helper.status",
+          "group": "navigation@1"
+        },
+        {
+          "command": "osu-wiki-helper.setSort",
+          "when": "view == osu-wiki-helper.status",
+          "group": "navigation@2"
+        },
+        {
+          "command": "osu-wiki-helper.refresh",
+          "when": "view == osu-wiki-helper.status",
+          "group": "navigation@3"
+        },
+        {
+          "submenu": "osu-wiki-helper.dateFormat",
+          "when": "view == osu-wiki-helper.status",
+          "group": "1_settings@1"
+        },
+        {
+          "submenu": "osu-wiki-helper.display",
+          "when": "view == osu-wiki-helper.status",
+          "group": "1_settings@2"
+        },
+        {
+          "command": "osu-wiki-helper.openSettings",
+          "when": "view == osu-wiki-helper.status",
+          "group": "1_settings@3"
+        },
+        {
+          "command": "osu-wiki-helper.startBatch",
+          "when": "view == osu-wiki-helper.batch && osu-wiki-helper.hasSelection",
+          "group": "navigation@1"
+        },
+        {
+          "command": "osu-wiki-helper.pushAndOpenPr",
+          "when": "view == osu-wiki-helper.batch && osu-wiki-helper.hasBatch",
+          "group": "navigation@2"
+        },
+        {
+          "command": "osu-wiki-helper.cancelBatch",
+          "when": "view == osu-wiki-helper.batch && osu-wiki-helper.hasBatch",
+          "group": "navigation@3"
+        },
+        {
+          "command": "osu-wiki-helper.clearSelection",
+          "when": "view == osu-wiki-helper.batch && osu-wiki-helper.hasSelection",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "osu-wiki-helper.openDiff",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\..*\\.diffable/",
+          "group": "inline@1"
+        },
+        {
+          "command": "osu-wiki-helper.openSource",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\./",
+          "group": "inline@2"
+        },
+        {
+          "command": "osu-wiki-helper.openWebPage",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\..*\\.web/",
+          "group": "inline@3"
+        },
+        {
+          "command": "osu-wiki-helper.openInEditor",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\./",
+          "group": "1_open@1"
+        },
+        {
+          "command": "osu-wiki-helper.openDiff",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\..*\\.diffable/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "osu-wiki-helper.openOsuWikiDiffPage",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\..*\\.diffable/",
+          "group": "1_open@3"
+        },
+        {
+          "command": "osu-wiki-helper.openWebPage",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\..*\\.web/",
+          "group": "1_open@4"
+        },
+        {
+          "command": "osu-wiki-helper.toggleSelect",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\./",
+          "group": "2_select@1"
+        },
+        {
+          "command": "osu-wiki-helper.copyPath",
+          "when": "view == osu-wiki-helper.status && viewItem =~ /^article\\./",
+          "group": "3_copy@1"
+        },
+        {
+          "command": "osu-wiki-helper.removeSelection",
+          "when": "view == osu-wiki-helper.batch && viewItem == batch.item",
+          "group": "inline@1"
+        },
+        {
+          "command": "osu-wiki-helper.openSource",
+          "when": "view == osu-wiki-helper.batch && viewItem == batch.item",
+          "group": "inline@2"
+        },
+        {
+          "command": "osu-wiki-helper.openOsuWikiDiffPage",
+          "when": "view == osu-wiki-helper.batch && viewItem == batch.item",
+          "group": "2_links@1"
+        },
+        {
+          "command": "osu-wiki-helper.openSource",
+          "when": "view == osu-wiki-helper.batch && viewItem == batch.open",
+          "group": "inline@1"
+        },
+        {
+          "command": "osu-wiki-helper.openOsuWikiDiffPage",
+          "when": "view == osu-wiki-helper.batch && viewItem == batch.open",
+          "group": "2_links@1"
+        }
+      ],
+      "osu-wiki-helper.dateFormat": [
+        {
+          "command": "osu-wiki-helper.dateFormat.relative.checked",
+          "when": "config.osu-wiki-helper.dateFormat == 'relative'",
+          "group": "1_format@1"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.relative",
+          "when": "config.osu-wiki-helper.dateFormat != 'relative'",
+          "group": "1_format@1"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.absolute.checked",
+          "when": "config.osu-wiki-helper.dateFormat == 'absolute'",
+          "group": "1_format@2"
+        },
+        {
+          "command": "osu-wiki-helper.dateFormat.absolute",
+          "when": "config.osu-wiki-helper.dateFormat != 'absolute'",
+          "group": "1_format@2"
+        }
+      ],
+      "osu-wiki-helper.display": [
+        {
+          "command": "osu-wiki-helper.showDate.on",
+          "when": "config.osu-wiki-helper.showOutdatedDate == true",
+          "group": "1_display@1"
+        },
+        {
+          "command": "osu-wiki-helper.showDate.off",
+          "when": "config.osu-wiki-helper.showOutdatedDate != true",
+          "group": "1_display@1"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkTime.on",
+          "when": "config.osu-wiki-helper.showWorkTime == true",
+          "group": "1_display@2"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkTime.off",
+          "when": "config.osu-wiki-helper.showWorkTime != true",
+          "group": "1_display@2"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkload.on",
+          "when": "config.osu-wiki-helper.showWorkload == true",
+          "group": "1_display@3"
+        },
+        {
+          "command": "osu-wiki-helper.showWorkload.off",
+          "when": "config.osu-wiki-helper.showWorkload != true",
+          "group": "1_display@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "osu-wiki-helper.locale": {
+          "type": "string",
+          "default": "zh",
+          "enum": [
+            "ar",
+            "be",
+            "bg",
+            "ca",
+            "cs",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fi",
+            "fil",
+            "fr",
+            "he",
+            "hu",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "lt",
+            "nl",
+            "no",
+            "pl",
+            "pt",
+            "pt-br",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sr",
+            "sv",
+            "th",
+            "tr",
+            "uk",
+            "vi",
+            "zh",
+            "zh-tw"
+          ],
+          "markdownDescription": "%config.locale.description%"
+        },
+        "osu-wiki-helper.dataSource": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "remote",
+            "local"
+          ],
+          "markdownEnumDescriptions": [
+            "%config.dataSource.auto.description%",
+            "%config.dataSource.remote.description%",
+            "%config.dataSource.local.description%"
+          ],
+          "default": "auto",
+          "markdownDescription": "%config.dataSource.description%"
+        },
+        "osu-wiki-helper.repoPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.repoPath.description%"
+        },
+        "osu-wiki-helper.dateFormat": {
+          "type": "string",
+          "enum": [
+            "relative",
+            "absolute"
+          ],
+          "markdownEnumDescriptions": [
+            "%config.dateFormat.relative.description%",
+            "%config.dateFormat.absolute.description%"
+          ],
+          "default": "relative",
+          "markdownDescription": "%config.dateFormat.description%"
+        },
+        "osu-wiki-helper.showOutdatedDate": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showOutdatedDate.description%"
+        },
+        "osu-wiki-helper.showWorkTime": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showWorkTime.description%"
+        },
+        "osu-wiki-helper.showWorkload": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.showWorkload.description%"
+        },
+        "osu-wiki-helper.sortBy": {
+          "type": "string",
+          "enum": [
+            "date",
+            "path",
+            "workload"
+          ],
+          "markdownEnumDescriptions": [
+            "%config.sortBy.date.description%",
+            "%config.sortBy.path.description%",
+            "%config.sortBy.workload.description%"
+          ],
+          "default": "date",
+          "markdownDescription": "%config.sortBy.description%"
+        },
+        "osu-wiki-helper.sortOrder": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "markdownEnumDescriptions": [
+            "%config.sortOrder.asc.description%",
+            "%config.sortOrder.desc.description%"
+          ],
+          "default": "desc",
+          "markdownDescription": "%config.sortOrder.description%"
+        },
+        "osu-wiki-helper.statusUrl": {
+          "type": "string",
+          "default": "https://osu.wiki/status",
+          "markdownDescription": "%config.statusUrl.description%"
+        },
+        "osu-wiki-helper.branchTemplate": {
+          "type": "string",
+          "default": "translate/{locale}-{date}",
+          "markdownDescription": "%config.branchTemplate.description%"
+        },
+        "osu-wiki-helper.baseRef": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.baseRef.description%"
+        },
+        "osu-wiki-helper.translationWordsPerHour": {
+          "type": "number",
+          "default": 460,
+          "minimum": 50,
+          "markdownDescription": "%config.translationWordsPerHour.description%"
+        },
+        "osu-wiki-helper.reviewWordsPerHour": {
+          "type": "number",
+          "default": 240,
+          "minimum": 50,
+          "markdownDescription": "%config.reviewWordsPerHour.description%"
+        },
+        "osu-wiki-helper.updateMinutesPerWord": {
+          "type": "number",
+          "default": 0.12,
+          "minimum": 0.01,
+          "markdownDescription": "%config.updateMinutesPerWord.description%"
+        },
+        "osu-wiki-helper.cleanupMinutesPerLine": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0.01,
+          "markdownDescription": "%config.cleanupMinutesPerLine.description%"
+        }
+      }
+    },
+    "submenus": [
+      {
+        "id": "osu-wiki-helper.dateFormat",
+        "label": "%submenu.dateFormat.label%",
+        "icon": "$(calendar)"
+      },
+      {
+        "id": "osu-wiki-helper.display",
+        "label": "%submenu.display.label%",
+        "icon": "$(eye)"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:l10n": "node scripts/check-l10n.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "parse5": "^7.2.1",
+    "request-light": "^0.8.0",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
